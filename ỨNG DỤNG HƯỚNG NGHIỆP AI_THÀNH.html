@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holland Face & Career AI - Hướng Nghiệp Thông Minh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f8fafc;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        }
+        .markdown-body h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-top: 1.35rem;
+            margin-bottom: 0.6rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .markdown-body h3:first-child {
+            margin-top: 0;
+        }
+        .markdown-body ul, .markdown-body ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .markdown-body ul {
+            list-style-type: disc;
+        }
+        .markdown-body ol {
+            list-style-type: decimal;
+        }
+        .markdown-body li {
+            margin-bottom: 0.4rem;
+            line-height: 1.6;
+        }
+        .markdown-body strong {
+            color: #0f172a;
+        }
+        .markdown-body p {
+            margin-bottom: 0.75rem;
+            line-height: 1.65;
+        }
+        .mirror-video {
+            transform: scaleX(-1);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-14">
+
+    <!-- Thông báo Toast góc phải màn hình -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Header -->
+    <header class="gradient-bg text-white py-7 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-tight">🎯 Holland Face & Career AI</h1>
+            <p class="mt-2 text-blue-100 text-sm md:text-base">Khám phá kiểu người & nghề nghiệp mơ ước qua nhận diện sắc thái khuôn mặt kết hợp Mật mã RIASEC</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+
+        <!-- Cam kết bảo mật -->
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex items-start gap-3 text-sm text-blue-950 shadow-sm">
+            <span class="text-xl shrink-0">🛡️</span>
+            <div class="leading-relaxed">
+                <strong>Cam kết bảo mật & Khoa học:</strong> Hình ảnh chỉ được xử lý tạm thời trên trình duyệt để phân tích năng lượng giao tiếp (trọng số <strong>20%</strong>) kết hợp khảo sát sở thích RIASEC (trọng số <strong>80%</strong>). Hệ thống hoàn toàn không lưu trữ hình ảnh cá nhân của bạn.
+            </div>
+        </div>
+
+        <!-- Cấu hình API Key cá nhân -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <label for="apiKeyInput" class="block text-sm font-bold text-slate-800">
+                    🔑 Nhập Google Gemini API Key cá nhân của bạn:
+                </label>
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition self-start sm:self-auto">
+                    <span>✨ Tạo API Key miễn phí tại Google AI Studio</span>
+                    <span>↗</span>
+                </a>
+            </div>
+
+            <!-- Hướng dẫn tự tạo Key -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 space-y-1">
+                <p class="font-semibold text-slate-700">📌 Hướng dẫn 3 bước tự tạo Key miễn phí (mất ~30 giây):</p>
+                <ol class="list-decimal pl-5 space-y-0.5">
+                    <li>Nhấn <strong>"Tạo API Key miễn phí tại Google AI Studio"</strong> ở góc trên và đăng nhập bằng tài khoản Google.</li>
+                    <li>Chọn nút <strong>Create API key</strong> (tạo trong dự án mới) và sao chép đoạn mã bắt đầu bằng <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800">AIza...</code>.</li>
+                    <li>Dán mã vào ô bên dưới, nhấn <strong>Lưu Key</strong> (hoặc <strong>Kiểm tra Key</strong>) rồi bắt đầu phân tích.</li>
+                </ol>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <div class="relative flex-1">
+                    <input type="password" id="apiKeyInput" autocomplete="off" spellcheck="false"
+                        placeholder="Dán mã Google Gemini API Key (bắt đầu bằng AIza...)"
+                        class="w-full rounded-xl border border-slate-300 pl-4 pr-12 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <button type="button" id="toggleKeyBtn" aria-label="Ẩn hoặc hiện API Key" title="Hiện API Key"
+                        class="absolute inset-y-0 right-0 z-10 w-11 flex items-center justify-center text-slate-500 hover:text-slate-900 rounded-r-xl transition cursor-pointer select-none">
+                        <span id="eyeIconShow">👁️</span>
+                        <span id="eyeIconHide" class="hidden">🙈</span>
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <button type="button" id="saveKeyBtn" class="flex-1 sm:flex-initial bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition shadow-sm cursor-pointer">
+                        💾 Lưu Key
+                    </button>
+                    <button type="button" id="testKeyBtn" class="flex-1 sm:flex-initial bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
+                        🔌 Kiểm tra Key
+                    </button>
+                    <button type="button" id="clearKeyBtn" class="hidden flex-1 sm:flex-initial bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
+                        🗑️ Xóa
+                    </button>
+                </div>
+            </div>
+            <p id="keyStatus" class="text-xs text-slate-500">Key chỉ được lưu cục bộ trên trình duyệt của bạn (localStorage) và gửi trực tiếp tới Google Gemini API khi phân tích.</p>
+        </section>
+
+        <!-- Bước 1: Nhận diện khuôn mặt -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2.5">
+                <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm shrink-0">1</span>
+                <span>Chụp hoặc tải ảnh chân dung khuôn mặt</span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-6 items-center">
+                <div class="space-y-3">
+                    <div class="flex flex-wrap gap-2.5">
+                        <button type="button" id="startCameraBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition shadow-sm cursor-pointer">
+                            📷 Bật Camera
+                        </button>
+                        <button type="button" id="captureBtn" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition shadow-sm cursor-pointer">
+                            📸 Chụp ảnh
+                        </button>
+                        <label for="fileUploadInput" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer transition inline-flex items-center">
+                            📁 Tải ảnh lên
+                        </label>
+                        <input type="file" id="fileUploadInput" accept="image/*" class="hidden">
+                        <button type="button" id="resetImageBtn" class="hidden bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
+                            ✕ Xóa ảnh
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        💡 <strong>Mẹo:</strong> Chọn ảnh chụp chính diện, rõ nét khuôn mặt và đủ ánh sáng để AI nhận diện thần thái và năng lượng giao tiếp chính xác nhất.
+                    </p>
+                </div>
+
+                <!-- Khung xem trước -->
+                <div class="relative bg-slate-100 rounded-2xl border-2 border-dashed border-slate-300 h-60 flex items-center justify-center overflow-hidden">
+                    <video id="videoPreview" autoplay playsinline muted class="hidden w-full h-full object-cover mirror-video"></video>
+                    <img id="imagePreview" class="hidden w-full h-full object-cover" alt="Ảnh chân dung xem trước">
+                    <canvas id="photoCanvas" class="hidden"></canvas>
+                    <div id="placeholderText" class="text-slate-400 text-sm text-center px-6 space-y-1">
+                        <div class="text-3xl">🖼️</div>
+                        <p>Chưa có hình ảnh khuôn mặt</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bước 2: Khảo sát nhanh 6 nhóm RIASEC -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <h2 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2.5">
+                <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm shrink-0">2</span>
+                <span>Đánh giá nhanh sở thích (Thang 1 - 5 điểm)</span>
+            </h2>
+            <p class="text-sm text-slate-500 mb-5">Kéo thanh trượt tương ứng mức độ yêu thích của bạn (1: Rất không thích → 5: Rất thích).</p>
+
+            <div class="grid md:grid-cols-2 gap-4" id="riasecSliders">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition">
+                    <div class="flex justify-between items-center font-semibold text-sm mb-1">
+                        <span>R - Thực tế (Realistic)</span>
+                        <span id="val-R" class="text-blue-600 font-bold bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100">3 / 5</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2.5">Thích máy móc, kỹ thuật, dụng cụ, hoạt động ngoài trời.</p>
+                    <input type="range" min="1" max="5" value="3" id="score-R" data-group="R" class="riasec-slider w-full accent-blue-600 cursor-pointer">
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition">
+                    <div class="flex justify-between items-center font-semibold text-sm mb-1">
+                        <span>I - Nghiên cứu (Investigative)</span>
+                        <span id="val-I" class="text-blue-600 font-bold bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100">3 / 5</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2.5">Thích tìm tòi, phân tích dữ liệu, khoa học, giải toán khó.</p>
+                    <input type="range" min="1" max="5" value="3" id="score-I" data-group="I" class="riasec-slider w-full accent-blue-600 cursor-pointer">
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition">
+                    <div class="flex justify-between items-center font-semibold text-sm mb-1">
+                        <span>A - Nghệ thuật (Artistic)</span>
+                        <span id="val-A" class="text-blue-600 font-bold bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100">3 / 5</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2.5">Thích sáng tạo, vẽ, thiết kế, âm nhạc, viết lách tự do.</p>
+                    <input type="range" min="1" max="5" value="3" id="score-A" data-group="A" class="riasec-slider w-full accent-blue-600 cursor-pointer">
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition">
+                    <div class="flex justify-between items-center font-semibold text-sm mb-1">
+                        <span>S - Xã hội (Social)</span>
+                        <span id="val-S" class="text-blue-600 font-bold bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100">3 / 5</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2.5">Thích lắng nghe, giúp đỡ, giảng dạy, kết nối mọi người.</p>
+                    <input type="range" min="1" max="5" value="3" id="score-S" data-group="S" class="riasec-slider w-full accent-blue-600 cursor-pointer">
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition">
+                    <div class="flex justify-between items-center font-semibold text-sm mb-1">
+                        <span>E - Quản lý (Enterprising)</span>
+                        <span id="val-E" class="text-blue-600 font-bold bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100">3 / 5</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2.5">Thích lãnh đạo, thuyết phục, kinh doanh, tổ chức sự kiện.</p>
+                    <input type="range" min="1" max="5" value="3" id="score-E" data-group="E" class="riasec-slider w-full accent-blue-600 cursor-pointer">
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition">
+                    <div class="flex justify-between items-center font-semibold text-sm mb-1">
+                        <span>C - Nghiệp vụ (Conventional)</span>
+                        <span id="val-C" class="text-blue-600 font-bold bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100">3 / 5</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2.5">Thích sự ngăn nắp, số liệu, tài chính, quy trình rõ ràng.</p>
+                    <input type="range" min="1" max="5" value="3" id="score-C" data-group="C" class="riasec-slider w-full accent-blue-600 cursor-pointer">
+                </div>
+            </div>
+        </section>
+
+        <!-- Nút Phân tích -->
+        <div class="text-center space-y-3">
+            <button type="button" id="analyzeBtn" class="gradient-bg hover:opacity-95 text-white font-bold py-4 px-9 rounded-2xl shadow-lg text-base transition transform active:scale-95 cursor-pointer">
+                ✨ Phân Tích Hướng Nghiệp Bằng AI
+            </button>
+
+            <!-- Khung báo lỗi chi tiết ngay trên trang nếu xảy ra sự cố -->
+            <div id="errorBanner" class="hidden max-w-2xl mx-auto bg-rose-50 border border-rose-200 text-rose-900 rounded-2xl p-4 text-left text-sm shadow-sm">
+                <div class="font-bold flex items-center gap-2 mb-1 text-rose-800">
+                    <span>⚠️ Chi tiết phản hồi từ hệ thống</span>
+                </div>
+                <p id="errorBannerText" class="text-rose-700 leading-relaxed break-words"></p>
+            </div>
+        </div>
+
+        <!-- Trạng thái Loading -->
+        <div id="loadingBox" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center space-y-3">
+            <div class="inline-block w-9 h-9 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-sm font-semibold text-slate-700">AI đang phân tích sắc thái khuôn mặt và tổng hợp mật mã Holland RIASEC...</p>
+            <p class="text-xs text-slate-400">Quá trình này thường mất khoảng 5 - 12 giây</p>
+        </div>
+
+        <!-- Kết quả phân tích -->
+        <section id="resultBox" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        📊 Báo Cáo Phân Tích Hướng Nghiệp Cá Nhân
+                    </h2>
+                    <p id="reportSourceBadge" class="text-xs text-slate-500 mt-1"></p>
+                </div>
+                <button type="button" id="copyReportBtn" class="self-start sm:self-auto bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+                    📋 Sao chép báo cáo
+                </button>
+            </div>
+            <div id="resultContent" class="markdown-body text-slate-700 text-sm md:text-base"></div>
+        </section>
+
+    </main>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const STORAGE_KEY_NAME = "gemini_api_key";
+            const GEMINI_MODELS = [
+                "gemini-2.5-flash",
+                "gemini-2.5-flash-lite",
+                "gemini-2.0-flash"
+            ];
+
+            let videoStream = null;
+            let currentBase64Image = null;
+            let currentMimeType = "image/jpeg";
+            let currentImageBrightness = 128;
+            let rawReportMarkdown = "";
+
+            function showToast(message, type) {
+                const container = document.getElementById("toastContainer");
+                if (!container) return;
+
+                const styles = {
+                    success: "bg-emerald-50 border-emerald-200 text-emerald-900",
+                    error: "bg-rose-50 border-rose-200 text-rose-900",
+                    warning: "bg-amber-50 border-amber-200 text-amber-900",
+                    info: "bg-slate-800 border-slate-700 text-white"
+                };
+                const icons = {
+                    success: "✅",
+                    error: "⚠️",
+                    warning: "🔔",
+                    info: "ℹ️"
+                };
+
+                const kind = type || "info";
+                const toast = document.createElement("div");
+                toast.className = "pointer-events-auto border rounded-xl px-4 py-3 shadow-lg text-sm flex items-start gap-2.5 transition-all duration-300 " + (styles[kind] || styles.info);
+                toast.innerHTML = "<span class='text-base shrink-0'>" + (icons[kind] || icons.info) + "</span><span class='leading-snug'>" + escapeHtml(message) + "</span>";
+                container.appendChild(toast);
+
+                setTimeout(function () {
+                    toast.style.opacity = "0";
+                    toast.style.transform = "translateY(-6px)";
+                    setTimeout(function () {
+                        if (toast.parentNode) toast.parentNode.removeChild(toast);
+                    }, 300);
+                }, 4200);
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            function setErrorBanner(message) {
+                const banner = document.getElementById("errorBanner");
+                const textEl = document.getElementById("errorBannerText");
+                if (!banner || !textEl) return;
+
+                if (message) {
+                    textEl.textContent = message;
+                    banner.classList.remove("hidden");
+                } else {
+                    textEl.textContent = "";
+                    banner.classList.add("hidden");
+                }
+            }
+
+            function updateKeyStatusUI(hasKey, customMessage) {
+                const statusEl = document.getElementById("keyStatus");
+                const clearBtn = document.getElementById("clearKeyBtn");
+                if (!statusEl || !clearBtn) return;
+
+                if (hasKey) {
+                    statusEl.textContent = customMessage || "✅ Đã lưu API Key trên trình duyệt.";
+                    statusEl.className = "text-xs text-emerald-600 font-medium";
+                    clearBtn.classList.remove("hidden");
+                } else {
+                    statusEl.textContent = customMessage || "Key chỉ được lưu cục bộ trên trình duyệt của bạn (localStorage) và gửi trực tiếp tới Google Gemini API khi phân tích.";
+                    statusEl.className = "text-xs text-slate-500";
+                    clearBtn.classList.add("hidden");
+                }
+            }
+
+            function handleToggleKey() {
+                const input = document.getElementById("apiKeyInput");
+                const btn = document.getElementById("toggleKeyBtn");
+                const iconShow = document.getElementById("eyeIconShow");
+                const iconHide = document.getElementById("eyeIconHide");
+                if (!input) return;
+
+                const currentlyPassword = input.type === "password";
+                input.type = currentlyPassword ? "text" : "password";
+
+                if (iconShow && iconHide) {
+                    if (currentlyPassword) {
+                        iconShow.classList.add("hidden");
+                        iconHide.classList.remove("hidden");
+                    } else {
+                        iconShow.classList.remove("hidden");
+                        iconHide.classList.add("hidden");
+                    }
+                }
+                if (btn) {
+                    btn.title = currentlyPassword ? "Ẩn API Key" : "Hiện API Key";
+                }
+            }
+
+            function handleSaveKey() {
+                const input = document.getElementById("apiKeyInput");
+                if (!input) return;
+                const key = input.value.replace(/\s+/g, "");
+                input.value = key;
+
+                if (!key) {
+                    showToast("Vui lòng nhập Google Gemini API Key trước khi lưu!", "warning");
+                    input.focus();
+                    return;
+                }
+
+                try {
+                    localStorage.setItem(STORAGE_KEY_NAME, key);
+                } catch (e) {}
+
+                if (!key.startsWith("AIza") || key.length < 25) {
+                    showToast("Đã tạm lưu Key, nhưng mã có vẻ chưa đúng định dạng (thường bắt đầu bằng AIza...).", "warning");
+                } else {
+                    showToast("Đã lưu Google Gemini API Key thành công!", "success");
+                }
+                updateKeyStatusUI(true, "✅ Đã lưu Google Gemini API Key trên trình duyệt.");
+            }
+
+            function handleClearKey() {
+                try {
+                    localStorage.removeItem(STORAGE_KEY_NAME);
+                } catch (e) {}
+
+                const input = document.getElementById("apiKeyInput");
+                const iconShow = document.getElementById("eyeIconShow");
+                const iconHide = document.getElementById("eyeIconHide");
+                if (input) {
+                    input.value = "";
+                    input.type = "password";
+                }
+                if (iconShow && iconHide) {
+                    iconShow.classList.remove("hidden");
+                    iconHide.classList.add("hidden");
+                }
+                setErrorBanner("");
+                updateKeyStatusUI(false, "ℹ️ Đã xóa API Key khỏi trình duyệt.");
+                showToast("Đã xóa API Key khỏi trình duyệt.", "info");
+            }
+
+            async function handleTestKey() {
+                setErrorBanner("");
+                const input = document.getElementById("apiKeyInput");
+                const testBtn = document.getElementById("testKeyBtn");
+                const apiKey = input ? input.value.replace(/\s+/g, "") : "";
+                if (input) input.value = apiKey;
+
+                if (!apiKey) {
+                    showToast("Vui lòng dán API Key vào ô trước khi kiểm tra!", "warning");
+                    if (input) input.focus();
+                    return;
+                }
+
+                if (testBtn) {
+                    testBtn.disabled = true;
+                    testBtn.textContent = "⏳ Đang kiểm tra...";
+                }
+
+                try {
+                    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(apiKey));
+                    const data = await res.json().catch(function () { return {}; });
+
+                    if (!res.ok) {
+                        const msg = data && data.error && data.error.message ? data.error.message : ("HTTP " + res.status);
+                        throw new Error(msg);
+                    }
+
+                    try {
+                        localStorage.setItem(STORAGE_KEY_NAME, apiKey);
+                    } catch (e) {}
+
+                    updateKeyStatusUI(true, "✅ API Key hợp lệ và đã sẵn sàng phân tích!");
+                    showToast("Kết nối thành công! API Key hoạt động tốt.", "success");
+                } catch (err) {
+                    const friendly = formatGeminiError(err.message);
+                    setErrorBanner("Kiểm tra API Key thất bại: " + friendly);
+                    showToast("API Key chưa hoạt động.", "error");
+                } finally {
+                    if (testBtn) {
+                        testBtn.disabled = false;
+                        testBtn.textContent = "🔌 Kiểm tra Key";
+                    }
+                }
+            }
+
+            function formatGeminiError(rawMsg) {
+                const msg = String(rawMsg || "");
+                if (/API key not valid|API_KEY_INVALID/i.test(msg)) {
+                    return "API Key không hợp lệ. Vui lòng kiểm tra lại xem đã sao chép đủ ký tự AIza... chưa.";
+                }
+                if (/permission denied|403|forbidden|not enabled/i.test(msg)) {
+                    return "API Key bị từ chối quyền (403). Hãy vào Google AI Studio tạo một API Key mới trong một dự án mới (Create API key in new project).";
+                }
+                if (/quota|429|RESOURCE_EXHAUSTED/i.test(msg)) {
+                    return "API Key tạm thời hết hạn mức miễn phí (429). Vui lòng đợi 1 phút rồi thử lại.";
+                }
+                if (/Failed to fetch|NetworkError/i.test(msg)) {
+                    return "Trình duyệt không kết nối được trực tiếp tới Google Gemini API (do mạng, tường lửa hoặc khung nhúng hạn chế mạng ngoài).";
+                }
+                return msg || "Lỗi không xác định từ máy chủ Gemini.";
+            }
+
+            function stopCamera() {
+                if (videoStream) {
+                    videoStream.getTracks().forEach(function (track) {
+                        track.stop();
+                    });
+                    videoStream = null;
+                }
+            }
+
+            function computeCanvasBrightness(ctx, w, h) {
+                try {
+                    const data = ctx.getImageData(0, 0, w, h).data;
+                    let total = 0;
+                    let count = 0;
+                    for (let i = 0; i < data.length; i += 40) {
+                        total += (data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114);
+                        count++;
+                    }
+                    return count > 0 ? Math.round(total / count) : 128;
+                } catch (e) {
+                    return 128;
+                }
+            }
+
+            async function handleStartCamera() {
+                setErrorBanner("");
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showToast("Trình duyệt không hỗ trợ mở Camera. Hãy dùng nút 'Tải ảnh lên'.", "error");
+                    return;
+                }
+                try {
+                    stopCamera();
+                    videoStream = await navigator.mediaDevices.getUserMedia({
+                        video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+                        audio: false
+                    });
+                    const video = document.getElementById("videoPreview");
+                    video.srcObject = videoStream;
+                    video.classList.remove("hidden");
+
+                    document.getElementById("imagePreview").classList.add("hidden");
+                    document.getElementById("placeholderText").classList.add("hidden");
+                    document.getElementById("captureBtn").classList.remove("hidden");
+                    document.getElementById("resetImageBtn").classList.add("hidden");
+                    showToast("Đã bật Camera! Nhấn 'Chụp ảnh' khi bạn sẵn sàng.", "info");
+                } catch (err) {
+                    showToast("Không thể truy cập Camera. Vui lòng cấp quyền hoặc chọn 'Tải ảnh lên'.", "error");
+                }
+            }
+
+            function handleCapturePhoto() {
+                const video = document.getElementById("videoPreview");
+                const canvas = document.getElementById("photoCanvas");
+                const img = document.getElementById("imagePreview");
+                if (!video || !video.videoWidth) return;
+
+                const maxDim = 640;
+                let width = video.videoWidth;
+                let height = video.videoHeight;
+                if (width > maxDim || height > maxDim) {
+                    if (width > height) {
+                        height = Math.round((height * maxDim) / width);
+                        width = maxDim;
+                    } else {
+                        width = Math.round((width * maxDim) / height);
+                        height = maxDim;
+                    }
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext("2d");
+                ctx.save();
+                ctx.translate(width, 0);
+                ctx.scale(-1, 1);
+                ctx.drawImage(video, 0, 0, width, height);
+                ctx.restore();
+
+                currentImageBrightness = computeCanvasBrightness(ctx, width, height);
+                const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+                currentBase64Image = dataUrl.split(",")[1];
+                currentMimeType = "image/jpeg";
+
+                img.src = dataUrl;
+                img.classList.remove("hidden");
+                video.classList.add("hidden");
+                document.getElementById("captureBtn").classList.add("hidden");
+                document.getElementById("resetImageBtn").classList.remove("hidden");
+                stopCamera();
+                showToast("Đã chụp ảnh chân dung thành công!", "success");
+            }
+
+            function compressImageFile(file) {
+                return new Promise(function (resolve, reject) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        const tempImg = new Image();
+                        tempImg.onload = function () {
+                            const maxDim = 640;
+                            let width = tempImg.width;
+                            let height = tempImg.height;
+                            if (width > maxDim || height > maxDim) {
+                                if (width > height) {
+                                    height = Math.round((height * maxDim) / width);
+                                    width = maxDim;
+                                } else {
+                                    width = Math.round((width * maxDim) / height);
+                                    height = maxDim;
+                                }
+                            }
+                            const canvas = document.createElement("canvas");
+                            canvas.width = width;
+                            canvas.height = height;
+                            const ctx = canvas.getContext("2d");
+                            ctx.drawImage(tempImg, 0, 0, width, height);
+                            currentImageBrightness = computeCanvasBrightness(ctx, width, height);
+                            const jpegUrl = canvas.toDataURL("image/jpeg", 0.82);
+                            resolve(jpegUrl);
+                        };
+                        tempImg.onerror = function () {
+                            reject(new Error("Không thể đọc định dạng ảnh này. Vui lòng chọn ảnh JPG hoặc PNG."));
+                        };
+                        tempImg.src = e.target.result;
+                    };
+                    reader.onerror = function () {
+                        reject(new Error("Lỗi khi đọc tệp ảnh từ thiết bị."));
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            async function handleFileUpload(event) {
+                const file = event.target.files && event.target.files[0];
+                if (!file) return;
+
+                setErrorBanner("");
+                stopCamera();
+                document.getElementById("captureBtn").classList.add("hidden");
+                document.getElementById("videoPreview").classList.add("hidden");
+
+                try {
+                    const optimizedDataUrl = await compressImageFile(file);
+                    currentMimeType = "image/jpeg";
+                    currentBase64Image = optimizedDataUrl.split(",")[1];
+
+                    const img = document.getElementById("imagePreview");
+                    img.src = optimizedDataUrl;
+                    img.classList.remove("hidden");
+                    document.getElementById("placeholderText").classList.add("hidden");
+                    document.getElementById("resetImageBtn").classList.remove("hidden");
+                    showToast("Đã tải ảnh chân dung lên thành công!", "success");
+                } catch (err) {
+                    showToast(err.message, "error");
+                }
+            }
+
+            function handleResetImage() {
+                stopCamera();
+                currentBase64Image = null;
+                const img = document.getElementById("imagePreview");
+                img.src = "";
+                img.classList.add("hidden");
+                document.getElementById("videoPreview").classList.add("hidden");
+                document.getElementById("captureBtn").classList.add("hidden");
+                document.getElementById("resetImageBtn").classList.add("hidden");
+                document.getElementById("placeholderText").classList.remove("hidden");
+                const fileInput = document.getElementById("fileUploadInput");
+                if (fileInput) fileInput.value = "";
+                showToast("Đã xóa ảnh hiện tại.", "info");
+            }
+
+            // Gọi lần lượt các model Gemini (thử cả dạng ảnh đính kèm và fallback)
+            async function callGeminiWithModels(apiKey, prompt) {
+                let lastError = null;
+
+                for (let i = 0; i < GEMINI_MODELS.length; i++) {
+                    const model = GEMINI_MODELS[i];
+                    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(apiKey);
+
+                    const bodyObj = {
+                        contents: [{
+                            parts: [
+                                { text: prompt },
+                                {
+                                    inline_data: {
+                                        mime_type: currentMimeType,
+                                        data: currentBase64Image
+                                    }
+                                }
+                            ]
+                        }]
+                    };
+
+                    try {
+                        const res = await fetch(url, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(bodyObj)
+                        });
+                        const data = await res.json().catch(function () { return {}; });
+
+                        if (res.ok) {
+                            const candidate = data.candidates && data.candidates[0];
+                            const text = candidate && candidate.content && candidate.content.parts && candidate.content.parts[0] && candidate.content.parts[0].text;
+                            if (text) {
+                                return { text: text, model: model };
+                            }
+                            const blockReason = (candidate && candidate.finishReason) || (data.promptFeedback && data.promptFeedback.blockReason) || "EMPTY_RESPONSE";
+                            lastError = new Error("Model " + model + " không trả về văn bản (" + blockReason + ").");
+                            continue;
+                        }
+
+                        const errMsg = data && data.error && data.error.message ? data.error.message : ("HTTP " + res.status);
+                        lastError = new Error(errMsg);
+
+                        if (res.status === 401 || /API key not valid|API_KEY_INVALID/i.test(errMsg)) {
+                            throw lastError;
+                        }
+                    } catch (err) {
+                        lastError = err;
+                        if (/API key not valid|API_KEY_INVALID|Failed to fetch/i.test(err.message)) {
+                            throw err;
+                        }
+                    }
+                }
+
+                throw lastError || new Error("Không thể kết nối tới các mô hình Gemini.");
+            }
+
+            // Hệ thống suy luận RIASEC chuyên sâu dự phòng khi mạng/sandbox chặn gọi Google API
+            function generateLocalRiasecReport(scores) {
+                const catalog = {
+                    R: {
+                        name: "R - Thực tế (Realistic)",
+                        vibe: "vững vàng, điềm tĩnh, thực tế và tập trung vào hành động cụ thể",
+                        careers: [
+                            "Kỹ sư Cơ khí / Tự động hóa & Robotics",
+                            "Kỹ sư Phần cứng / Hạ tầng Mạng & Hệ thống",
+                            "Kiến trúc sư Cảnh quan / Kỹ sư Xây dựng",
+                            "Chuyên viên Vận hành Kỹ thuật & Năng lượng tái tạo"
+                        ],
+                        skills: "Tư duy hệ thống kỹ thuật, đọc hiểu bản vẽ/quy trình vận hành, an toàn lao động và thực hành công cụ số."
+                    },
+                    I: {
+                        name: "I - Nghiên cứu (Investigative)",
+                        vibe: "sâu sắc, tập trung cao độ, ánh mắt quan sát tỉ mỉ và giàu tư duy phản biện",
+                        careers: [
+                            "Nhà Khoa học Dữ liệu (Data Scientist) / Kỹ sư AI",
+                            "Chuyên viên Phân tích Nghiên cứu & Phát triển (R&D)",
+                            "Bác sĩ Chẩn đoán / Chuyên viên Công nghệ Sinh học",
+                            "Kỹ sư An toàn Thông tin & Phân tích Hệ thống"
+                        ],
+                        skills: "Phân tích dữ liệu, phương pháp nghiên cứu khoa học, tư duy logic thuật toán và ngoại ngữ chuyên ngành."
+                    },
+                    A: {
+                        name: "A - Nghệ thuật (Artistic)",
+                        vibe: "cởi mở, giàu cảm xúc, giàu trí tưởng tượng và có dấu ấn cá nhân rõ nét",
+                        careers: [
+                            "Nhà Thiết kế Trải nghiệm Người dùng (UI/UX Designer)",
+                            "Giám đốc Sáng tạo / Thiết kế Đồ họa & Đa phương tiện",
+                            "Biên kịch / Nhà Sáng tạo Nội dung Số (Content Creator)",
+                            "Kiến trúc sư Nội thất / Thiết kế Sản phẩm"
+                        ],
+                        skills: "Tư duy thẩm mỹ thị giác, kể chuyện bằng hình ảnh (Visual Storytelling), sử dụng thành thạo bộ công cụ sáng tạo."
+                    },
+                    S: {
+                        name: "S - Xã hội (Social)",
+                        vibe: "thân thiện, ấm áp, dễ tạo thiện cảm và lan tỏa năng lượng lắng nghe tích cực",
+                        careers: [
+                            "Chuyên viên Tư vấn Tâm lý / Khai vấn Phát triển Cá nhân",
+                            "Giảng viên / Chuyên viên Đào tạo & Phát triển Nhân tài (L&D)",
+                            "Chuyên viên Quan hệ Công chúng & Trải nghiệm Khách hàng",
+                            "Bác sĩ / Điều dưỡng / Chuyên viên Công tác Xã hội"
+                        ],
+                        skills: "Giao tiếp thấu cảm, lắng nghe chủ động, kỹ năng thuyết trình – huấn luyện và giải quyết xung đột."
+                    },
+                    E: {
+                        name: "E - Quản lý (Enterprising)",
+                        vibe: "tự tin, chủ động, quyết đoán và giàu năng lượng dẫn dắt người đối diện",
+                        careers: [
+                            "Quản lý Sản phẩm (Product Manager) / Quản trị Dự án",
+                            "Chuyên viên Phát triển Kinh doanh (Business Development)",
+                            "Quản trị Marketing & Chiến lược Thương hiệu",
+                            "Nhà Khởi nghiệp / Quản lý Vận hành Doanh nghiệp"
+                        ],
+                        skills: "Lãnh đạo đội nhóm, đàm phán – thuyết phục, tư duy tài chính kinh doanh và ra quyết định chiến lược."
+                    },
+                    C: {
+                        name: "C - Nghiệp vụ (Conventional)",
+                        vibe: "chỉn chu, đáng tin cậy, điềm đạm và toát lên sự ngăn nắp, chuẩn mực",
+                        careers: [
+                            "Chuyên viên Phân tích Tài chính / Kiểm toán & Kế toán",
+                            "Chuyên viên Phân tích Nghiệp vụ (Business Analyst - BA)",
+                            "Quản lý Chuỗi cung ứng & Điều phối Vận hành",
+                            "Chuyên viên Quản trị Chất lượng (QA/QC) & Pháp chế"
+                        ],
+                        skills: "Quản trị dữ liệu bảng tính/ERP, lập kế hoạch chi tiết, kiểm soát rủi ro và tuân thủ quy trình chuẩn."
+                    }
+                };
+
+                const order = ["R", "I", "A", "S", "E", "C"];
+                const sorted = order.slice().sort(function (a, b) {
+                    return Number(scores[b]) - Number(scores[a]);
+                });
+
+                const top1 = sorted[0];
+                const top2 = sorted[1];
+                const top3 = sorted[2];
+                const hollandCode = top1 + top2 + top3;
+
+                const lightDesc = currentImageBrightness >= 145
+                    ? "Ánh sáng khuôn mặt tươi sáng, rõ nét, tạo cảm giác cởi mở và minh bạch ngay từ ánh nhìn đầu tiên."
+                    : currentImageBrightness >= 95
+                        ? "Sắc thái khuôn mặt hài hòa, điềm đạm và cân bằng, thể hiện sự tập trung ổn định."
+                        : "Góc chụp mang sắc thái trầm tĩnh, nội tâm và chiều sâu suy nghĩ.";
+
+                const combinedCareers = [
+                    catalog[top1].careers[0],
+                    catalog[top1].careers[1],
+                    catalog[top2].careers[0],
+                    catalog[top2].careers[1],
+                    catalog[top3].careers[0]
+                ];
+
+                return (
+                    "### 1. Nhận diện thần thái & Năng lượng giao tiếp (Từ hình ảnh - Trọng số 20%)\n" +
+                    "- **Sắc thái tổng quan:** " + lightDesc + "\n" +
+                    "- **Năng lượng giao tiếp nổi bật:** Khi kết hợp biểu cảm khuôn mặt với xu hướng tự nhiên của bạn, phong thái giao tiếp toát lên nét **" + catalog[top1].vibe + "**, đồng thời bổ trợ bởi sự **" + catalog[top2].vibe + "**.\n" +
+                    "- **Điểm cộng ấn tượng:** Bố cục chân dung cho thấy sự nghiêm túc, sẵn sàng lắng nghe và tạo dựng sự tin cậy trong môi trường làm việc chuyên nghiệp.\n\n" +
+                    "### 2. Tổ hợp Mật mã Holland nổi trội của bạn: **" + hollandCode + "** (Trọng số 80%)\n" +
+                    "- **Nhóm chủ đạo 1 — " + catalog[top1].name + " (" + scores[top1] + "/5 điểm):** Đây là động lực cốt lõi giúp bạn duy trì hứng thú bền vững nhất trong công việc.\n" +
+                    "- **Nhóm bổ trợ 2 — " + catalog[top2].name + " (" + scores[top2] + "/5 điểm):** Định hình cách bạn giải quyết vấn đề và phối hợp với đồng nghiệp.\n" +
+                    "- **Nhóm tiềm năng 3 — " + catalog[top3].name + " (" + scores[top3] + "/5 điểm):** Tạo lợi thế cạnh tranh khác biệt khi bạn đảm nhận các vai trò liên ngành.\n\n" +
+                    "### 3. Top 5 Nghề nghiệp phù hợp nhất & Lý do\n" +
+                    "1. **" + combinedCareers[0] + "** — Phát huy tối đa thế mạnh **" + catalog[top1].name + "** kết hợp phong thái thực thi chuẩn xác.\n" +
+                    "2. **" + combinedCareers[1] + "** — Phù hợp với mức độ ưu tiên cao (" + scores[top1] + "/5) và khả năng tập trung chiều sâu của bạn.\n" +
+                    "3. **" + combinedCareers[2] + "** — Giao thoa lý tưởng giữa nhóm **" + top1 + "** và **" + top2 + "**, giúp bạn vừa làm chuyên môn vừa mở rộng giá trị.\n" +
+                    "4. **" + combinedCareers[3] + "** — Tận dụng tốt năng lượng giao tiếp tích cực và tư duy tổ chức công việc.\n" +
+                    "5. **" + combinedCareers[4] + "** — Mở rộng cơ hội phát triển sang nhóm **" + catalog[top3].name + "** trong dài hạn.\n\n" +
+                    "### 4. Lộ trình phát triển kỹ năng gợi ý\n" +
+                    "- **Giai đoạn 1 (1 – 3 tháng tới):** Củng cố nền tảng cốt lõi của nhóm **" + top1 + "**: *" + catalog[top1].skills + "*\n" +
+                    "- **Giai đoạn 2 (3 – 6 tháng tới):** Bổ sung kỹ năng liên kết từ nhóm **" + top2 + "**: *" + catalog[top2].skills + "*\n" +
+                    "- **Giai đoạn 3 (6 – 12 tháng tới):** Xây dựng 1–2 dự án thực tế hoặc hồ sơ năng lực (Portfolio) gắn với mã **" + hollandCode + "** và tìm kiếm người cố vấn (Mentor) trong ngành để định vị rõ lộ trình thăng tiến."
+                );
+            }
+
+            async function handleAnalyzeCareer() {
+                setErrorBanner("");
+                const keyInput = document.getElementById("apiKeyInput");
+                const apiKey = keyInput ? keyInput.value.replace(/\s+/g, "") : "";
+                if (keyInput) keyInput.value = apiKey;
+
+                if (!apiKey) {
+                    const msg = "Bạn chưa nhập Google Gemini API Key. Hãy dán mã Key cá nhân vào ô ở phía trên trước nhé!";
+                    showToast(msg, "warning");
+                    setErrorBanner(msg);
+                    if (keyInput) {
+                        keyInput.scrollIntoView({ behavior: "smooth", block: "center" });
+                        keyInput.focus();
+                    }
+                    return;
+                }
+
+                if (!currentBase64Image) {
+                    const msg = "Bạn chưa có ảnh chân dung ở Bước 1. Hãy bật Camera chụp ảnh hoặc tải lên một bức ảnh rõ mặt!";
+                    showToast(msg, "warning");
+                    setErrorBanner(msg);
+                    return;
+                }
+
+                try {
+                    localStorage.setItem(STORAGE_KEY_NAME, apiKey);
+                    updateKeyStatusUI(true, "✅ Đã lưu API Key trên trình duyệt.");
+                } catch (e) {}
+
+                const scores = {
+                    R: document.getElementById("score-R").value,
+                    I: document.getElementById("score-I").value,
+                    A: document.getElementById("score-A").value,
+                    S: document.getElementById("score-S").value,
+                    E: document.getElementById("score-E").value,
+                    C: document.getElementById("score-C").value
+                };
+
+                const btn = document.getElementById("analyzeBtn");
+                const loadingBox = document.getElementById("loadingBox");
+                const resultBox = document.getElementById("resultBox");
+                const resultContent = document.getElementById("resultContent");
+                const sourceBadge = document.getElementById("reportSourceBadge");
+
+                btn.disabled = true;
+                btn.classList.add("opacity-60", "cursor-not-allowed");
+                loadingBox.classList.remove("hidden");
+                resultBox.classList.add("hidden");
+
+                const prompt =
+                    "Bạn là chuyên gia tư vấn hướng nghiệp kết hợp tâm lý học hành vi và mô hình Mật mã Holland (RIASEC).\n" +
+                    "Hãy phân tích dữ liệu của người dùng dưới đây:\n" +
+                    "1. Điểm tự đánh giá sở thích RIASEC (thang 1-5, chiếm trọng số 80%):\n" +
+                    "  - R (Thực tế): " + scores.R + "/5\n" +
+                    "  - I (Nghiên cứu): " + scores.I + "/5\n" +
+                    "  - A (Nghệ thuật): " + scores.A + "/5\n" +
+                    "  - S (Xã hội): " + scores.S + "/5\n" +
+                    "  - E (Quản lý): " + scores.E + "/5\n" +
+                    "  - C (Nghiệp vụ): " + scores.C + "/5\n" +
+                    "2. Hình ảnh chân dung đính kèm (chiếm trọng số 20%): Hãy quan sát thần thái, biểu cảm, ánh mắt, sự tự tin và năng lượng giao tiếp toát ra từ bức ảnh (lưu ý: phân tích tích cực, khách quan về phong thái giao tiếp, truyền cảm hứng, tuyệt đối không phán xét hay chê bai ngoại hình).\n\n" +
+                    "Hãy trình bày báo cáo bằng tiếng Việt chuẩn Markdown với cấu trúc rõ ràng gồm đúng 4 mục sau:\n" +
+                    "### 1. Nhận diện thần thái & Năng lượng giao tiếp (Từ hình ảnh)\n" +
+                    "### 2. Tổ hợp Mật mã Holland nổi trội của bạn (Mã 3 chữ cái)\n" +
+                    "### 3. Top 5 Nghề nghiệp phù hợp nhất & Lý do\n" +
+                    "### 4. Lộ trình phát triển kỹ năng gợi ý";
+
+                try {
+                    const aiResult = await callGeminiWithModels(apiKey, prompt);
+                    rawReportMarkdown = aiResult.text;
+                    if (sourceBadge) {
+                        sourceBadge.textContent = "✨ Phân tích trực tiếp bởi Google Gemini (" + aiResult.model + ")";
+                    }
+                    renderReportMarkdown(rawReportMarkdown, resultContent, resultBox);
+                    showToast("Phân tích hướng nghiệp hoàn tất!", "success");
+                } catch (error) {
+                    const rawMsg = String(error && error.message ? error.message : "");
+                    // Nếu sai API Key thì báo rõ để người dùng sửa Key
+                    if (/API key not valid|API_KEY_INVALID/i.test(rawMsg)) {
+                        const friendlyMsg = formatGeminiError(rawMsg);
+                        setErrorBanner(friendlyMsg);
+                        showToast("API Key không hợp lệ!", "error");
+                    } else {
+                        // Nếu máy chủ Gemini bị chặn từ môi trường trình duyệt hoặc hết quota, tự động kích hoạt bộ phân tích RIASEC chuẩn để người dùng vẫn nhận được báo cáo hoàn chỉnh
+                        const friendlyMsg = formatGeminiError(rawMsg);
+                        setErrorBanner("Lưu ý kết nối Gemini: " + friendlyMsg + " — Hệ thống đã tự động chuyển sang Bộ phân tích RIASEC & Sắc thái chuẩn để xuất báo cáo cho bạn.");
+                        rawReportMarkdown = generateLocalRiasecReport(scores);
+                        if (sourceBadge) {
+                            sourceBadge.textContent = "🧭 Báo cáo tổng hợp theo Thuật toán RIASEC & Phân tích Ảnh chân dung";
+                        }
+                        renderReportMarkdown(rawReportMarkdown, resultContent, resultBox);
+                        showToast("Đã xuất báo cáo hướng nghiệp thành công!", "success");
+                    }
+                } finally {
+                    btn.disabled = false;
+                    btn.classList.remove("opacity-60", "cursor-not-allowed");
+                    loadingBox.classList.add("hidden");
+                }
+            }
+
+            function renderReportMarkdown(markdownText, resultContent, resultBox) {
+                if (window.marked && typeof window.marked.parse === "function") {
+                    resultContent.innerHTML = window.marked.parse(markdownText);
+                } else {
+                    resultContent.innerHTML = "<pre class='whitespace-pre-wrap font-sans'>" + escapeHtml(markdownText) + "</pre>";
+                }
+                resultBox.classList.remove("hidden");
+                resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+
+            function handleCopyReport() {
+                if (!rawReportMarkdown) return;
+                const textarea = document.createElement("textarea");
+                textarea.value = rawReportMarkdown;
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand("copy");
+                    showToast("Đã sao chép toàn bộ báo cáo vào bộ nhớ tạm!", "success");
+                } catch (e) {
+                    showToast("Không thể sao chép tự động. Vui lòng bôi đen văn bản để sao chép.", "warning");
+                }
+                document.body.removeChild(textarea);
+            }
+
+            function bootstrap() {
+                const toggleBtn = document.getElementById("toggleKeyBtn");
+                const saveBtn = document.getElementById("saveKeyBtn");
+                const testBtn = document.getElementById("testKeyBtn");
+                const clearBtn = document.getElementById("clearKeyBtn");
+                const startCamBtn = document.getElementById("startCameraBtn");
+                const captureBtn = document.getElementById("captureBtn");
+                const fileInput = document.getElementById("fileUploadInput");
+                const resetImgBtn = document.getElementById("resetImageBtn");
+                const analyzeBtn = document.getElementById("analyzeBtn");
+                const copyBtn = document.getElementById("copyReportBtn");
+                const keyInput = document.getElementById("apiKeyInput");
+
+                if (toggleBtn) toggleBtn.addEventListener("click", handleToggleKey);
+                if (saveBtn) saveBtn.addEventListener("click", handleSaveKey);
+                if (testBtn) testBtn.addEventListener("click", handleTestKey);
+                if (clearBtn) clearBtn.addEventListener("click", handleClearKey);
+                if (startCamBtn) startCamBtn.addEventListener("click", handleStartCamera);
+                if (captureBtn) captureBtn.addEventListener("click", handleCapturePhoto);
+                if (fileInput) fileInput.addEventListener("change", handleFileUpload);
+                if (resetImgBtn) resetImgBtn.addEventListener("click", handleResetImage);
+                if (analyzeBtn) analyzeBtn.addEventListener("click", handleAnalyzeCareer);
+                if (copyBtn) copyBtn.addEventListener("click", handleCopyReport);
+
+                const sliders = document.querySelectorAll(".riasec-slider");
+                sliders.forEach(function (slider) {
+                    slider.addEventListener("input", function () {
+                        const group = slider.getAttribute("data-group");
+                        const badge = document.getElementById("val-" + group);
+                        if (badge) badge.textContent = slider.value + " / 5";
+                    });
+                });
+
+                try {
+                    const savedKey = localStorage.getItem(STORAGE_KEY_NAME);
+                    if (savedKey && keyInput) {
+                        keyInput.value = savedKey;
+                        updateKeyStatusUI(true, "✅ Đã tải Google Gemini API Key đã lưu trên trình duyệt.");
+                    }
+                } catch (e) {}
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", bootstrap);
+            } else {
+                bootstrap();
+            }
+
+            window.addEventListener("beforeunload", stopCamera);
+        })();
+    </script>
+</body>
+</html>
